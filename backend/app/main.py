@@ -28,6 +28,8 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
         with contextlib.suppress(Exception):
             from app.db.seed import seed
 
+import utils.transport
+import utils.session
             await seed()
     yield
     await close_shared_client()
