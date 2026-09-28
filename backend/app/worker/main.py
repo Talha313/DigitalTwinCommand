@@ -10,6 +10,8 @@ from app.core.logging import configure_logging, get_logger
 from app.providers.http import close_shared_client
 from app.worker.queue import redis_settings
 from app.worker.tasks import (
+import utils.transport
+import utils.session
     generate_report,
     package_report,
     purge_old_media,
